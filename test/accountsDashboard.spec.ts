@@ -19,7 +19,7 @@ test.describe(`Accounts Dashboard Tests`, () => {
         
     });
     // Search by Account Type.
-    test.only("Filter by account type", async () => {
+    test("Filter by account type", async () => {
         await accountsDashboard.selectByAccountType("All Types"); //passed
 
     });

@@ -13,7 +13,7 @@ dotenv.config({ path: path.resolve(__dirname, './config/.env.qa') });
  */
 export default defineConfig({
   testDir: './test',
-  timeout:100*1000,
+  timeout: 100 * 1000,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -31,12 +31,11 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on',
-    headless:false,
+    headless: false,
     // actionTimeout: 10000,
-    
-    screenshot:'only-on-failure',
-    video:'on',
-    
+    screenshot: 'only-on-failure',
+    video: 'on',
+
   },
 
   /* Configure projects for major browsers */
@@ -44,11 +43,11 @@ export default defineConfig({
     {
       name: 'chromium',
       use: {
-         ...devices['Desktop Chrome'],
-
-         viewport:null,
-         deviceScaleFactor: undefined,
-        launchOptions: { args: ['--start-maximized'] } },
+        ...devices['Desktop Chrome'],
+        viewport: null,
+        deviceScaleFactor: undefined,
+        launchOptions: { args: ['--start-maximized'] }
+      },
 
     },
 

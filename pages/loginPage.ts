@@ -1,4 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
+// Provide a minimal declaration for `process` so TypeScript doesn't require @types/node
+declare const process: { env: { baseUrl?: string } };
 export class BankLoginPage {
   readonly page: Page;
   readonly bankLogo: Locator;
@@ -14,7 +16,7 @@ export class BankLoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.bankLogo = page.locator(`#logo-wrapper`);
+    this.bankLogo = page.locator(`[class="relative p-12 bg-card border border-border/50 shadow-2xl rounded-full"]`);
     this.pageTitle = page.locator(`#app-title`);
     this.usernameInput = page.locator(`[placeholder="Enter your username"]`);
     this.usernameError = page.locator(`#username-error`);

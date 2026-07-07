@@ -33,7 +33,7 @@ test('valid login with remember me checked', async ({ page }) => {
   await loginPage.toggleRememberMe();
   expect(await loginPage.isRememberMeChecked()).toBeTruthy();
   await loginPage.login('admin', 'admin123');
-  await expect(page).toHaveURL(`https://www.qaplayground.com/bank/dashboard`);
+  await expect(page).toHaveURL("https://qaplayground.com/bank/dashboard");
   await page.context().clearCookies();
 });
 

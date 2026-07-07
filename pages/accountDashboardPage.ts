@@ -1,4 +1,6 @@
 import { Page, Locator, expect } from "@playwright/test";
+// Declare process to avoid TS errors when types for Node are not present
+declare const process: { env: { accsUrl?: string } } | any;
 export class AccountsDashboard {
     readonly page: Page;
     readonly searchInput: Locator;
@@ -8,7 +10,7 @@ export class AccountsDashboard {
     readonly tableBody: Locator;
     readonly accountRows: Locator;
     readonly noAccountsRow: Locator;
-    readonly logoutButton:Locator;
+    readonly logoutButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -19,10 +21,11 @@ export class AccountsDashboard {
         this.tableBody = page.locator('tbody[data-testid="accounts-tbody"]');
         this.accountRows = this.tableBody.locator(`//tr[starts-with(@data-testid, 'account-row')]`);
         this.noAccountsRow = this.tableBody.getByText('No accounts found', { exact: true });
-        this.logoutButton=page.locator(`#logout-btn`);
+        this.logoutButton = page.locator(`#logout-btn`);
     }
     async goto() {
-        await this.page.goto(`${process.env.accsUrl}`);
+        const url = process && process.env && process.env.accsUrl ? process.env.accsUrl : '';
+        await this.page.goto(url);
         await this.tableBody.waitFor();
     }
     // Searching an Account by Account Name or Account Number
@@ -39,7 +42,7 @@ export class AccountsDashboard {
         await this.accountTypeButton.press('Enter');
         // await this.page.locator(`#filter-type`).click();
         // await this.page.getByRole(`option`).getByText(accountType).click();
-        await expect(accountTypes.every(type => type === accountType)).toBeTruthy();
+        expect(accountTypes.every(type => type === accountType)).toBeTruthy();
     }
     // Getting the Account details in ascending or descending order based on Account Name, Balance, Date Created.
     async selectAccountSortBy(searchKeyword: string) {
@@ -72,13 +75,13 @@ export class AccountsDashboard {
     }
 
     async logout(): Promise<void> {
-    this.page.once('dialog',async dialog =>{
-       console.log(dialog.message());
-      await this.page.waitForTimeout(3000);
-      await dialog.accept();
-    })
-    await this.logoutButton.click();
-  }
+        this.page.once('dialog', async dialog => {
+            console.log(dialog.message());
+            await this.page.waitForTimeout(3000);
+            await dialog.accept();
+        })
+        await this.logoutButton.click();
+    }
 }
 
 

@@ -46,7 +46,7 @@ test.describe("Add Account Modal Tests", () => {
         await addAccount.enableOverdraftCheckbox.check();
         await addAccount.saveAccountButton.click();
         await addAccount.page.waitForTimeout(5000);
-        await expect(addAccount.page.locator(`//td[text()="Aanjaneyulu"]`)).toBeVisible();
+        await expect(addAccount.page.locator(`//a[text()="Aanjaneyulu"]`)).toBeVisible();
 
     });
 
